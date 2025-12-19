@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(120deg, #c7dbff, #9fc5ff, #78b0ff, #5a95f5);
+  background-size: 300% 300%;
+  animation: gradientFlow 14s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 16px;
+}
+
+@keyframes gradientFlow {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 2.4s infinite ease-out;
+}
+
+.firework::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    0 -28px #ff6f61,
+    20px -20px #ffd166,
+    28px 0 #06d6a0,
+    20px 20px #4dabf7,
+    0 28px #f06595,
+    -20px 20px #9775fa,
+    -28px 0 #ffa94d,
+    -20px -20px #63e6be;
+}
+
+.firework:nth-child(1) {top: 50px; left: 40px;}
+.firework:nth-child(2) {top: 70px; right: 50px; animation-delay: .8s;}
+.firework:nth-child(3) {bottom: 60px; left: 60px; animation-delay: 1.6s;}
+.firework:nth-child(4) {bottom: 50px; right: 40px; animation-delay: 2.4s;}
+
+@keyframes explode {
+  0% {transform: scale(0); opacity: 1;}
+  100% {transform: scale(1.6); opacity: 0;}
+}
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 26px;
+  text-align: center;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.25);
+  position: relative;
+  animation: floatCard 6s ease-in-out infinite;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+@keyframes floatCard {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+}
+
+.card img {
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 22px;
+}
+
+/* Improved Balloons */
+.balloons {
+  position: absolute;
+  top: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.balloon {
+  position: relative;
+  width: 38px;
+  height: 56px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: floatUp 6s ease-in-out infinite;
+}
+
+/* Shine */
+.balloon::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  width: 10px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+}
+
+/* String */
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  width: 1.5px;
+  height: 40px;
+  background: rgba(0,0,0,0.25);
+  transform: translateX(-50%);
+}
+
+.blue { background: radial-gradient(circle at 30% 30%, #7ecbff, #2563eb); }
+.green { background: radial-gradient(circle at 30% 30%, #9ae6b4, #16a34a); animation-delay: 1.2s; transform: scale(0.95);}
+.yellow { background: radial-gradient(circle at 30% 30%, #fde68a, #ca8a04); animation-delay: 2.1s; transform: scale(1.05);}
+.red { background: radial-gradient(circle at 30% 30%, #fca5a5, #dc2626); animation-delay: 3s; transform: scale(0.92);}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) rotate(-2deg);}
+  50% {transform: translateY(-20px) rotate(2deg);}
+  100% {transform: translateY(0) rotate(-2deg);}
+}
+
+/* Text */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.25em;
+  color: #1f4fd8;
+  margin-bottom: 14px;
+}
+
+p {
+  font-size: 1.05em;
+  color: #232b2f;
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.signature {
+  margin-top: 20px;
+  font-weight: 500;
+  color: #555;
+  font-size: .95em;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  h1 {font-size: 2em;}
+  p {font-size: .95em;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="firework"></div>
+<div class="firework"></div>
+<div class="firework"></div>
+<div class="firework"></div>
+
+<div class="card">
+
+  <div class="balloons">
+    <div class="balloon blue"></div>
+    <div class="balloon green"></div>
+    <div class="balloon yellow"></div>
+    <div class="balloon red"></div>
+  </div>
+
+  <img src="私の誕生日です!!.jpg" alt="Birthday Photo">
+
+  <h1>Happy Birthday, LOULITY</h1>
+
+  <p>
+    Another year added, another chapter written.  
+    May your days feel lighter, your heart steadier,  
+    and your dreams closer than yesterday.
+  </p>
+
+  <p>
+    Stay real. Stay kind.  
+    The world needs your energy.
+  </p>
+
+  <p class="signature"> Mayy</p>
+
+
+</div>
+
+</body>
+</html>
